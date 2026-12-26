@@ -16,6 +16,6 @@ git -C "$w/g" fetch -q "git@github.com:${R}.git" '+refs/heads/*:refs/heads/*' >/
 # only commits that sit on one of our own branches
 git -C "$w/g" cat-file -e "${ref}^{commit}" 2>/dev/null || { echo "unknown ref"; exit 1; }
 [ -n "$(git -C "$w/g" for-each-ref --contains "$ref" refs/heads)" ] || { echo "unknown ref"; exit 1; }
-git -C "$w/g" archive "$ref" | tar -x -C "$w/src"
+git -C "$w/g" archive "$ref" 2>/dev/null | tar -x -C "$w/src" 2>/dev/null || { echo "unpack failed"; exit 1; }
 rm -rf "$w/g"
 echo "fetch ok"
